@@ -109,4 +109,4 @@ markdown:
 
 post:
   math:
-    enable: false
+    enable: true
