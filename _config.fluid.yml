@@ -1,0 +1,19 @@
+navbar:
+  blog_title: zw M
+  menu:
+    - { key: home, link: '/', icon: 'iconfont icon-home-fill' }
+    - { key: archive, link: '/archives/', icon: 'iconfont icon-archive-fill' }
+    - { name: 项目, link: '/projects/', icon: 'iconfont icon-code-fill' }
+    - { key: about, link: '/about/', icon: 'iconfont icon-user-fill' }
+
+index:
+  banner_img: /img/fluid.png
+  banner_img_height: 100
+  slogan:
+    enable: true
+    text: Electronics · FPGA · Embedded · Engineering
+
+math:
+  enable: true
+  specific: false
+  engine: katex
