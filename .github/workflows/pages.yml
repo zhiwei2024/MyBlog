@@ -32,25 +32,6 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Disable Fluid KaTeX CDN CSS
-        run: |
-          python3 - <<'PY'
-          from pathlib import Path
-
-          path = Path("node_modules/hexo-theme-fluid/layout/_partials/plugins/math.ejs")
-          text = path.read_text(encoding="utf-8")
-
-          old = "<% import_css(theme.static_prefix.katex, 'katex.min.css') %>"
-          new = "<% /* KaTeX CSS is loaded locally via source/css/katex.css */ %>"
-
-          if old not in text:
-              raise SystemExit("KaTeX CDN CSS line not found")
-
-          path.write_text(text.replace(old, new), encoding="utf-8")
-          print("Fluid KaTeX CDN CSS disabled.")
-
-          PY
-
       - name: Generate Hexo site
         run: npx hexo generate
 
